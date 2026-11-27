@@ -5,6 +5,7 @@
 ## Official website
 
 - [NXLabTW](https://nxlabtw.com/): Company, services, projects, official profiles, and contact information.
+- [NXLabTW on Tor](http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/): Onion mirror; requires Tor Browser or another Tor-enabled browser.
 
 ## Services
 

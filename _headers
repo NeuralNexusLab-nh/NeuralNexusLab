@@ -1,15 +1,14 @@
 # Applied by static hosts that support _headers (not GitHub Pages).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-q32/p2dCHgfHk0UwE+gdYp75dAtc3b/mmgIJNbQFPTk=' 'sha256-uQ0l8Orug+SgA0gCKis1uELehZbjzUi6savHN10Tvwk=' 'sha256-lKC1gibd58WkWWsixob4Luu8+4vCnAjh7VPj7DbJJJM='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com 'sha256-kjBHdW6pEtAJRIABpT48AFFO5bL2fwh8HuGHU+vmnfc='; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-q32/p2dCHgfHk0UwE+gdYp75dAtc3b/mmgIJNbQFPTk=' 'sha256-KcqkilP/rNPe5a7Msv8XwEIqGCiZJ6n9W4RqWuFzq+w=' 'sha256-wBkFHChprY5LBtboIotj2yqMt/eG6P/IP2/BjbMEkVQ='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com 'sha256-kjBHdW6pEtAJRIABpT48AFFO5bL2fwh8HuGHU+vmnfc='; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), clipboard-write=(self)
 
-# Temporarily paused Onion discovery; uncomment both rules to restore.
-# /
-#   Onion-Location: http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/
+/
+  Onion-Location: http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/
 
-# /index.html
-#   Onion-Location: http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/
+/index.html
+  Onion-Location: http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/

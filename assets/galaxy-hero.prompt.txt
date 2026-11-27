@@ -1,0 +1,6 @@
+Generated with the built-in ImageGen tool for the NXLabTW homepage.
+This is an artistic illustration, not a claimed scientific observation.
+The generated PNG was encoded as assets/galaxy-hero.webp for website use.
+
+Final generation prompt:
+Use case: photorealistic-natural. Asset type: full-width hero background for the NXLabTW website. Primary request: a normal, naturally colored galaxy, NOT a black hole and NOT monochrome. Scene: deep space with a realistic obliquely viewed spiral galaxy, warm ivory central star glow, detailed dusty spiral arms, subtle blue star-forming regions and restrained magenta nebulae, tiny natural stars. Style: photographic deep-space astrophotography, refined and believable, not psychedelic digital art. Composition: wide 16:9 landscape. The galaxy occupies the right two-thirds, center at about 70% width, 45% height; left third is dark uncluttered negative space for existing white website headline. Black outer background fades naturally at all edges; no horizon or landscape. Preserve natural color; no grayscale. No black hole, no circular black center, no accretion disk, no portal, no Earth or planets, no text, no labels, no logos, no lens flare or huge starbursts. This is an artistic hero illustration inspired by astronomical photography, not a claimed actual scientific observation.

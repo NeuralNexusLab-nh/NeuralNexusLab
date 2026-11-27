@@ -7,8 +7,8 @@
   position: absolute;
   z-index: -3;
   inset: -5%;
-  background: url("/assets/black-hole-eht-blue.png") 55% 50% / cover no-repeat;
-  filter: grayscale(1) brightness(.83) contrast(1.13);
+  background: url("/assets/galaxy-hero.webp") 55% 50% / cover no-repeat;
+  filter: brightness(.92);
   transform: translate3d(calc(3% - 36px * var(--hero-drift, 0)), calc(-32px * var(--hero-drift, 0)), 0);
   pointer-events: none;
 }
@@ -53,6 +53,14 @@ html:lang(ja) .hero h1 {
 .hero::after {
   z-index: 0;
   background: linear-gradient(90deg, transparent, #a9a9ae80 45%, transparent);
+}
+.nav-shell { grid-template-columns: auto minmax(0, 1fr) auto; }
+html.is-onion .brand { gap: 9px; }
+@media (min-width: 981px) {
+  .nav-links { gap: clamp(7px, 1vw, 17px); justify-content: flex-end; }
+  html.is-onion .brand { gap: 7px; }
+  html.is-onion .nx-mark { width: 32px; height: 32px; }
+  html.is-onion .brand { font-size: 13px; }
 }
 
 .services { background: #101012; }
@@ -120,6 +128,11 @@ html:lang(ja) .hero h1 {
   .projects .project h3 { font-size: 27px; }
 }
 @media (max-width: 640px) {
+  html.is-onion .nav-shell { gap: 8px; }
+  html.is-onion .brand { gap: 6px; font-size: 12px; }
+  html.is-onion .nx-mark { width: 28px; height: 28px; }
+  html.is-onion .onion-badge { padding-inline: 5px; letter-spacing: .04em; }
+  html.is-onion .language-select { width: 70px; padding-inline: 6px 16px; }
   .hero { min-height: 0; align-items: end; }
   .hero-visual { inset: 10px -4% auto; height: clamp(280px, 82vw, 450px); background-position: 70% center; }
   .hero .hero-shade { background: linear-gradient(180deg, #08080912 0%, transparent 16%, #080809bb 42%, #080809 62%); }
@@ -130,6 +143,9 @@ html:lang(ja) .hero h1 {
   .hero-actions { margin-top: 22px; gap: 9px; }
   .hero-action { padding-inline: 12px; font-size: 13px; gap: 7px; }
   .services .service-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  .nav-shell { grid-template-columns: minmax(0, 1fr) auto auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual { transform: translateX(3%); }

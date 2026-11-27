@@ -49,15 +49,26 @@ test("local homepage images, scripts and stylesheets exist in the publish direct
   assert.equal((activeHtml.match(/class="project" /g) || []).length, 3);
 });
 
-test("EdgeOne preserves the existing security headers without re-enabling Onion discovery", () => {
+test("EdgeOne preserves security headers and scopes Onion discovery to the homepage", () => {
   const config = JSON.parse(readFileSync(path.join(root, "edgeone.json"), "utf8"));
   const rule = config.headers.find(rule => rule.source === "/*");
   assert.ok(rule);
-  const expected = headers.split(/\r?\n/).map(line => line.match(/^\s+([\w-]+):\s*(.+)$/))
+  const globalBlock = headers.split(/\r?\n\s*\r?\n/)[0];
+  const expected = globalBlock.split(/\r?\n/).map(line => line.match(/^\s+([\w-]+):\s*(.+)$/))
     .filter(Boolean).map(([, key, value]) => ({ key, value }));
   assert.deepEqual(rule.headers, expected);
   assert.ok(rule.headers.every(header => header.value.length <= 1000));
   assert.ok(rule.headers.every(header => header.key !== "Onion-Location"));
+  const onionUrl = "http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/";
+  const discoveryRules = config.headers.filter(rule => rule.source !== "/*");
+  assert.deepEqual(discoveryRules.map(rule => rule.source), ["/", "/index.html"]);
+  for (const scoped of discoveryRules) {
+    assert.deepEqual(scoped.headers, [{ key: "Onion-Location", value: onionUrl }]);
+    assert.ok(headers.includes(scoped.source + "\n  Onion-Location: " + onionUrl) ||
+      headers.includes(scoped.source + "\r\n  Onion-Location: " + onionUrl));
+  }
+  assert.doesNotMatch(rule.headers.find(header => header.key === "Content-Security-Policy").value,
+    /unsafe-inline|unsafe-eval|upgrade-insecure-requests|connect-src[^;]*http:/);
 });
 
 test("meta CSP and static host headers authorize the exact unchanged inline blocks", () => {
@@ -112,29 +123,36 @@ test("homepage leads with website development and displays genuine project previ
   assert.deepEqual(graph.filter(entry => entry["@type"] === "Service").map(entry => entry.serviceType), ["Website design and development"]);
   assert.equal(graph.find(entry => entry["@type"] === "Organization").contactPoint[0].email, "mail@nxlabtw.com");
   const stylesheet = readFileSync(path.join(root, "assets/home-studio.css"), "utf8");
-  assert.match(stylesheet, /grayscale\(1\)/);
+  assert.match(stylesheet, /galaxy-hero\.webp/);
+  assert.ok(existsSync(path.join(root, "assets/galaxy-hero.webp")));
+  assert.doesNotMatch(stylesheet, /grayscale|black-hole/);
   assert.match(stylesheet, /prefers-reduced-motion: reduce/);
 });
 
-test("paused projects and Onion entry points are inert but retain their source for restoration", () => {
-  for (const id of ["paused-astranote", "paused-nexacaptcha", "paused-onion-navigation"]) {
+test("Onion entry is restored while paused projects stay inert", () => {
+  for (const id of ["paused-astranote", "paused-nexacaptcha"]) {
     assert.ok(html.includes(`<template id="${id}">`));
   }
   const activeLinks = [...activeHtml.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(([, href]) => href);
-  assert.ok(activeLinks.every(href => !/(?:astranote\.|nexacaptcha\.|\.onion)/.test(href)));
-  assert.doesNotMatch(activeHtml, /<meta\b[^>]*http-equiv="onion-location"/);
-  assert.doesNotMatch(headers.split(/\r?\n/).filter(line => !line.trimStart().startsWith("#")).join("\n"), /Onion-Location:/i);
+  assert.ok(activeLinks.every(href => !/(?:astranote\.|nexacaptcha\.)/.test(href)));
+  assert.match(activeHtml, /<meta\b[^>]*http-equiv="onion-location"/);
+  assert.doesNotMatch(activeHtml, /paused-onion-navigation/);
+  const onionUrl = "http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/";
+  assert.ok(activeLinks.includes(onionUrl));
+  assert.match(activeHtml, /class="nav-onion"[^>]*rel="noopener noreferrer"/);
   const llms = readFileSync(path.join(root, "llms.txt"), "utf8");
-  assert.doesNotMatch(llms, /astranote|nexacaptcha|\.onion/i);
+  assert.doesNotMatch(llms, /astranote|nexacaptcha/i);
+  assert.ok(llms.includes(onionUrl));
   assert.match(llms, /neutron\.nxlabtw\.com/);
   assert.match(llms, /atlasnote\.nxlabtw\.com/);
   assert.match(llms, /NeuralNexusLab-nh\/Browzen/);
 });
 
-test("paused Onion logic keeps clearnet links and hides the Dark Web badge on both hostnames", () => {
-  const source = html.match(/const onionEnabled = false;[\s\S]*?(?=\s*function normalizeLanguage)/)?.[0];
+test("Onion hostname enables the Dark Web badge and only existing project Onion links", () => {
+  const source = html.match(/const onionEnabled = true;[\s\S]*?(?=\s*function normalizeLanguage)/)?.[0];
   assert.ok(source);
-  for (const hostname of ["nxlabtw.com", "nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion"]) {
+  const onionHostname = "nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion";
+  for (const hostname of ["nxlabtw.com", onionHostname, onionHostname.toUpperCase(), onionHostname + ".evil.example", "evil" + onionHostname]) {
     const classes = new Map();
     const link = { dataset: { clearnetHref: "https://neutron.nxlabtw.com", onionHref: "http://neutron.example.onion/" } };
     vm.runInNewContext(source, {
@@ -144,8 +162,9 @@ test("paused Onion logic keeps clearnet links and hides the Dark Web badge on bo
         querySelectorAll: () => [link]
       }
     });
-    assert.equal(classes.get("is-onion"), false);
-    assert.equal(link.href, "https://neutron.nxlabtw.com");
+    const isOnion = hostname.toLowerCase() === onionHostname;
+    assert.equal(classes.get("is-onion"), isOnion);
+    assert.equal(link.href, isOnion ? "http://neutron.example.onion/" : "https://neutron.nxlabtw.com");
   }
 });
 

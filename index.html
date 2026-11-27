@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q32/p2dCHgfHk0UwE+gdYp75dAtc3b/mmgIJNbQFPTk=' 'sha256-uQ0l8Orug+SgA0gCKis1uELehZbjzUi6savHN10Tvwk=' 'sha256-lKC1gibd58WkWWsixob4Luu8+4vCnAjh7VPj7DbJJJM='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com 'sha256-kjBHdW6pEtAJRIABpT48AFFO5bL2fwh8HuGHU+vmnfc='; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q32/p2dCHgfHk0UwE+gdYp75dAtc3b/mmgIJNbQFPTk=' 'sha256-KcqkilP/rNPe5a7Msv8XwEIqGCiZJ6n9W4RqWuFzq+w=' 'sha256-wBkFHChprY5LBtboIotj2yqMt/eG6P/IP2/BjbMEkVQ='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com 'sha256-kjBHdW6pEtAJRIABpT48AFFO5bL2fwh8HuGHU+vmnfc='; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!-- Temporarily paused: <meta http-equiv="onion-location" content="http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/"> -->
+  <meta http-equiv="onion-location" content="http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NXLabTW is a Taiwan-based web design and development team. Explore our work or contact mail@nxlabtw.com to discuss your website.">
   <meta name="author" content="NXLabTW">
@@ -841,9 +841,7 @@
         <a href="#projects" data-nav="projects" data-i18n="navProjects">Projects</a>
         <a href="#network" data-nav="network" data-i18n="navNetwork">Network</a>
         <a href="#contact" data-nav="contact" data-i18n="navContact">Contact</a>
-        <template id="paused-onion-navigation">
-          <a class="nav-onion" href="http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion" target="_blank" rel="noopener noreferrer" data-i18n="navOnion">ONION</a>
-        </template>
+        <a class="nav-onion" href="http://nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion/" target="_blank" rel="noopener noreferrer" data-i18n="navOnion">ONION</a>
         <a class="nav-donate" href="#donate" data-nav="donate"><span class="nav-bitcoin" aria-hidden="true">₿</span><span data-i18n="navDonate">DONATE</span></a>
       </nav>
       <select class="language-select" id="language-select" aria-label="Language">
@@ -1085,7 +1083,7 @@
     const languageSelect = document.getElementById("language-select");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const languageStorageKey = "nxlab-language";
-    const onionEnabled = false; // Temporarily paused, alongside the navigation template and discovery tags.
+    const onionEnabled = true;
     const onionHostname = "nxlabtwhcegzi5f65qb6ri4iv72rtdp5q7s4w457pahcohtmegjregqd.onion";
     const isOnionSite = onionEnabled && location.hostname.toLowerCase() === onionHostname;
     document.documentElement.classList.toggle("is-onion", isOnionSite);

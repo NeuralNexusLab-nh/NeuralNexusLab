@@ -21,7 +21,12 @@ Import this GitHub repository into an EdgeOne Pages / Makers project:
 
 `edgeone.json` records the empty install/build commands and root output directory.
 It also mirrors the existing security headers from `_headers` in Makers' native
-header configuration. Onion discovery stays disabled.
+header configuration. The homepage advertises its Onion mirror through
+`Onion-Location` on `/` and `/index.html`, plus an Onion link in desktop/mobile
+navigation. When visited through the configured Onion hostname, the brand shows
+`Dark Web` and supported project links use their existing Onion destinations.
+Paused projects remain paused. The mirror itself must still be served by the
+operator's Tor setup; these static files do not start a Tor service.
 The minimal `package.json` declares ES modules and provides `npm test`; it does
 not install Express or start a server. Keep `edge-functions/` at the project
 root, next to `index.html`. Makers turns each file into its URL automatically.
