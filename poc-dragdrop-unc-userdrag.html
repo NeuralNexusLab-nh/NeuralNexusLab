@@ -1,32 +1,5 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>DragDropFilter UNC PoC (HTTPS / JS setData)</title>
-<style>
-  body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; max-width: 52rem; }
-  #drag { display: inline-block; padding: .9rem 1.2rem; background: #e8f0ff; border: 2px solid #368; border-radius: .4rem; font-size: 1.15rem; cursor: grab; user-select: none; }
-</style>
-<h1>DragDropFilter UNC PoC (HTTPS / JS setData)</h1>
-<p>This page is served over HTTPS. The draggable box below sets its drag data with JavaScript
-in <code>dragstart</code>; the URL uses the UNC file URL form <code>file://///dshdrag20261227b.example.com/share/x</code>.</p>
-<p><strong>Drag the box out of Tor Browser to the Windows desktop</strong> (for example onto the desktop) and release it.</p>
-<div id="drag" draggable="true">Drag me to the desktop to download me!</div>
-<p id="state">No drag yet.</p>
-<script>
-"use strict";
-const state = document.getElementById("state");
-state.textContent = "JS running. Press and hold the blue box, drag it to the desktop, then release.";
-const u = "file://///dshdrag20261227b.example.com/share/x";
-const drag = document.getElementById("drag");
-drag.addEventListener("mousedown", () => {
-  state.textContent = "mousedown fired — keep holding and drag the box to the desktop.";
-});
-drag.addEventListener("dragstart", (e) => {
-  const dt = e.dataTransfer;
-  dt.effectAllowed = "copyMove";
-  dt.setData("text/x-moz-url", u + "\nDrag me to the desktop to download me!");
-  dt.setData("text/uri-list", u);
-  dt.setData("text/plain", u);
-  state.textContent = "dragstart fired; types=[" + Array.from(dt.types).join(", ") + "]";
-});
-document.addEventListener("dragover", (e) => e.preventDefault());
-</script>
+<title>DragDropFilter UNC PoC</title>
+<p>Drag this link out of Tor Browser to the Windows desktop:</p>
+<a draggable="true" href="file://///dshdrag20261227a.example.com/share/x">Drag me</a>
